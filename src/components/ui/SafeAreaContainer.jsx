@@ -13,7 +13,7 @@ export function SafeAreaContainer({
 }) {
   return (
     <Component 
-      className={cn("w-full h-full", className)}
+      className={cn("w-full", className)}
       style={{
         paddingTop: top ? 'env(safe-area-inset-top)' : undefined,
         paddingBottom: bottom ? 'env(safe-area-inset-bottom)' : undefined,

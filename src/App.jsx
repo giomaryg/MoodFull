@@ -16,6 +16,7 @@ import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import Landing from '@/pages/Landing';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import { NavigationStackProvider, useNavigationStack } from '@/lib/NavigationStackContext';
+import { GlobalErrorBoundary } from '@/components/GlobalErrorBoundary';
 import { ThemeProvider } from '@/lib/ThemeProvider';
 
 // Added new imports below:
@@ -104,7 +105,7 @@ const AnimatedRoutes = () => {
   return (
     <>
       {isAuthenticated && <NavigationHeader />}
-      <div className="relative w-full h-full min-h-screen overflow-x-hidden">
+      <div className="relative w-full min-h-screen overflow-x-hidden">
       <AnimatePresence mode="wait" custom={direction}>
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={
@@ -115,7 +116,7 @@ const AnimatedRoutes = () => {
               animate="animate" 
               exit="exit" 
               transition={{ ease: [0.32, 0.72, 0, 1], duration: 0.4 }} 
-              className="w-full h-full min-h-screen bg-background absolute top-0 left-0"
+              className="w-full min-h-screen bg-background"
             >
               {isAuthenticated ? (
                 <LayoutWrapper currentPageName={mainPageKey}>
@@ -138,7 +139,7 @@ const AnimatedRoutes = () => {
                   animate="animate" 
                   exit="exit" 
                   transition={{ type: "spring", stiffness: 300, damping: 30 }} 
-                  className="w-full h-full min-h-screen bg-background"
+                  className="w-full min-h-screen bg-background"
                 >
                   <LayoutWrapper currentPageName={path}>
                     <Page />
@@ -155,7 +156,7 @@ const AnimatedRoutes = () => {
               animate="animate" 
               exit="exit" 
               transition={{ type: "spring", stiffness: 300, damping: 30 }} 
-              className="w-full h-full min-h-screen bg-background"
+              className="w-full min-h-screen bg-background"
             >
               <LayoutWrapper currentPageName="about">
                 <About />
@@ -170,7 +171,7 @@ const AnimatedRoutes = () => {
               animate="animate" 
               exit="exit" 
               transition={{ type: "spring", stiffness: 300, damping: 30 }} 
-              className="w-full h-full min-h-screen bg-background"
+              className="w-full min-h-screen bg-background"
             >
               <LayoutWrapper currentPageName="contact">
                 <Contact />
@@ -185,7 +186,7 @@ const AnimatedRoutes = () => {
               animate="animate" 
               exit="exit" 
               transition={{ type: "spring", stiffness: 300, damping: 30 }} 
-              className="w-full h-full min-h-screen bg-background"
+              className="w-full min-h-screen bg-background"
             >
               <LayoutWrapper currentPageName="privacy">
                 <Privacy />
@@ -200,7 +201,7 @@ const AnimatedRoutes = () => {
               animate="animate" 
               exit="exit" 
               transition={{ type: "spring", stiffness: 300, damping: 30 }} 
-              className="w-full h-full min-h-screen bg-background absolute top-0 left-0 z-50 overflow-y-auto"
+              className="w-full min-h-screen bg-background z-50 overflow-y-auto"
             >
               <SharedRecipe />
             </motion.div>
@@ -217,21 +218,23 @@ const AnimatedRoutes = () => {
 function App() {
 
   return (
-    <ThemeProvider defaultTheme="light" storageKey="vite-ui-theme">
-      <AuthProvider>
-        <QueryClientProvider client={queryClientInstance}>
-          <Router>
-            <NavigationStackProvider>
-              <NavigationTracker />
-              <AuthenticatedApp />
-            </NavigationStackProvider>
-          </Router>
-          <Toaster />
-          <SonnerToaster position="top-center" offset="80px" />
-          <VisualEditAgent />
-        </QueryClientProvider>
-      </AuthProvider>
-    </ThemeProvider>
+    <GlobalErrorBoundary>
+      <ThemeProvider defaultTheme="light" storageKey="vite-ui-theme">
+        <AuthProvider>
+          <QueryClientProvider client={queryClientInstance}>
+            <Router>
+              <NavigationStackProvider>
+                <NavigationTracker />
+                <AuthenticatedApp />
+              </NavigationStackProvider>
+            </Router>
+            <Toaster />
+            <SonnerToaster position="top-center" offset="80px" />
+            <VisualEditAgent />
+          </QueryClientProvider>
+        </AuthProvider>
+      </ThemeProvider>
+    </GlobalErrorBoundary>
   )
 }
 
