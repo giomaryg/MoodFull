@@ -773,7 +773,7 @@ Make it actionable, real, and immediate. Return a structured JSON.`,
   };
 
   const generateRecipe = async (ignoreCache = false) => {
-    if (!selectedMoods.length && !selectedMealTypes.length && !globalSearchQuery) return;
+    if (!selectedMoods.length && !selectedMealTypes.length && !globalSearchQuery && Object.keys(advancedFilters).length === 0) return;
 
     // Free limit: 3 mood generations per day (resets every 24h)
     if (false) {
@@ -1471,7 +1471,7 @@ Make it actionable, real, and immediate. Return a structured JSON.`,
               paddingBottom: 'calc(8rem + env(safe-area-inset-bottom))'
             }}>
             
-          <Suspense fallback={<div className="flex justify-center p-8"><Loader2 className="w-8 h-8 animate-spin text-[#6b9b76]" /></div>}>
+          <Suspense fallback={<div className="flex justify-center items-center min-h-[60vh] w-full"><Loader2 className="w-8 h-8 animate-spin text-[#6b9b76]" /></div>}>
           {/* Survey */}
           {showSurvey &&
               <motion.div
@@ -2065,13 +2065,15 @@ Make it actionable, real, and immediate. Return a structured JSON.`,
 
       {/* Global Shopping List Modal */}
       {showShoppingList &&
-        <div className="fixed inset-0 z-50">
-        <Suspense fallback={<div className="flex justify-center p-8"><Loader2 className="w-8 h-8 animate-spin text-[#6b9b76]" /></div>}>
-          <ShoppingList
-              mealPlans={mealPlans}
-              recipes={savedRecipes}
-              onClose={() => setShowShoppingList(false)}
-              currentUser={currentUser} />
+        <div className="fixed inset-0 z-50 pointer-events-none">
+        <Suspense fallback={<div className="flex justify-center items-center h-full pointer-events-auto bg-black/20"><Loader2 className="w-8 h-8 animate-spin text-[#6b9b76]" /></div>}>
+          <div className="pointer-events-auto h-full">
+            <ShoppingList
+                mealPlans={mealPlans}
+                recipes={savedRecipes}
+                onClose={() => setShowShoppingList(false)}
+                currentUser={currentUser} />
+          </div>
         </Suspense>
         </div>
         }

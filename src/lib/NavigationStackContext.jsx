@@ -135,7 +135,7 @@ export function NavigationStackProvider({ children }) {
 
   return (
     <NavigationStackContext.Provider value={contextValue}>
-      <div className="pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] min-h-screen w-full bg-background text-foreground transition-colors overflow-x-hidden">
+      <div className="pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] min-h-screen w-full bg-background text-foreground transition-colors">
         {children}
       </div>
     </NavigationStackContext.Provider>

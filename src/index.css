@@ -153,6 +153,7 @@ button:focus-visible {
 
   html, body {
     overscroll-behavior-y: none;
+    overflow-x: hidden;
   }
   
   button, a, [role="tab"], [role="button"], .select-none {

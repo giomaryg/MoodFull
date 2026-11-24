@@ -30,7 +30,7 @@ const mainPageKey = mainPage ?? Object.keys(Pages)[0];
 const MainPage = mainPageKey ? Pages[mainPageKey] : () => <></>;
 
 const LoadingFallback = () => (
-  <div className="fixed inset-0 flex items-center justify-center bg-white/50 backdrop-blur-sm z-50">
+  <div className="w-full min-h-screen flex flex-col items-center justify-center bg-background/50">
     <div className="w-8 h-8 border-4 border-slate-200 border-t-[#6b9b76] rounded-full animate-spin"></div>
   </div>
 );
@@ -105,7 +105,7 @@ const AnimatedRoutes = () => {
   return (
     <>
       {isAuthenticated && <NavigationHeader />}
-      <div className="relative w-full min-h-screen overflow-x-hidden">
+      <div className="relative w-full min-h-screen">
       <AnimatePresence mode="wait" custom={direction}>
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={
