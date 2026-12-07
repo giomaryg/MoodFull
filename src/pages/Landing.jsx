@@ -16,6 +16,7 @@ export default function Landing() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const handleLogin = () => {
+    console.log("LOGIN CLICKED");
     base44.auth.redirectToLogin();
   };
 
