@@ -105,8 +105,8 @@ export default function Landing() {
         <section className="px-6 pt-20 pb-16 md:pt-32 md:pb-24 max-w-6xl mx-auto">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <motion.div
-              initial={{ opacity: 0, x: -40, filter: "blur(10px)" }}
-              animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+              initial={{ opacity: 0, x: -40 }}
+              animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, ease: "easeOut" }}
               className="text-left"
             >
@@ -178,8 +178,8 @@ export default function Landing() {
         {/* CORE HOOK SECTION */}
         <section id="why-moodfull" className="py-32 relative overflow-hidden text-center">
           <motion.div 
-            initial={{ opacity: 0, y: 40, filter: "blur(10px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8 }}
             className="max-w-3xl mx-auto px-6 relative z-10"
@@ -227,8 +227,8 @@ export default function Landing() {
         <section id="takeout" className="py-32 relative overflow-hidden">
           <div className="max-w-6xl mx-auto px-6 text-center relative z-10">
             <motion.div
-              initial={{ opacity: 0, y: 40, filter: "blur(10px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
             >
@@ -379,7 +379,7 @@ export default function Landing() {
               ].map((feature, i) => (
                 <motion.div 
                   key={i} 
-                  variants={{ hidden: { opacity: 0, scale: 0.8, filter: "blur(10px)" }, visible: { opacity: 1, scale: 1, filter: "blur(0px)" } }}
+                  variants={{ hidden: { opacity: 0, scale: 0.8 }, visible: { opacity: 1, scale: 1 } }}
                   whileHover={{ scale: 1.05, backgroundColor: "rgba(255,255,255,0.8)", borderColor: "rgba(122,159,135,0.3)" }}
                   className="bg-white/40 p-8 rounded-3xl border border-white/60 shadow-lg flex flex-col items-center text-center gap-4 transition-all cursor-default backdrop-blur-xl"
                 >
