@@ -36,3 +36,10 @@ if (import.meta.hot) {
 
 
 
+
+// click logger
+if (typeof window !== 'undefined') {
+  window.addEventListener('click', (e) => {
+    console.log('CLICK TARGET:', e.target.tagName, e.target.className, e.target.id);
+  }, true);
+}
