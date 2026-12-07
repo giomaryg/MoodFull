@@ -1471,7 +1471,7 @@ Make it actionable, real, and immediate. Return a structured JSON.`,
               paddingBottom: 'calc(8rem + env(safe-area-inset-bottom))'
             }}>
             
-          <Suspense fallback={<div className="flex justify-center items-center min-h-[60vh] w-full"><Loader2 className="w-8 h-8 animate-spin text-[#6b9b76]" /></div>}>
+          <React.Fragment>
           {/* Survey */}
           {showSurvey &&
               <motion.div
@@ -1995,7 +1995,7 @@ Make it actionable, real, and immediate. Return a structured JSON.`,
             </motion.div>
             {renderTabStack('shopping')}
           </div>
-          </Suspense>
+          </React.Fragment>
         </div>
       </div>
 
