@@ -31,20 +31,20 @@ import WhatsNewModal from '../components/onboarding/WhatsNewModal';
 import { getLatestVersion } from '@/lib/featureAnnouncements';
 import { useRecipeCache } from '@/hooks/useRecipeCache';
 
-const SavedRecipes = lazy(() => import('../components/recipe/SavedRecipes'));
-const PreferenceSurvey = lazy(() => import('../components/survey/PreferenceSurvey'));
-const AccountInfo = lazy(() => import('../components/account/AccountInfo'));
-const MealPlanner = lazy(() => import('../components/mealplan/MealPlanner'));
-const ShoppingList = lazy(() => import('../components/mealplan/ShoppingList'));
-const Paywall = lazy(() => import('../components/paywall/Paywall'));
-const CombinationCookingDialog = lazy(() => import('../components/recipe/CombinationCookingDialog'));
-const InventoryManagement = lazy(() => import('../components/inventory/InventoryManagement'));
-const AnalyticsDashboard = lazy(() => import('../components/analytics/AnalyticsDashboard'));
-const AICoach = lazy(() => import('../components/recipe/AICoach'));
-const TutorialOverlay = lazy(() => import('../components/onboarding/TutorialOverlay'));
-const SmartTakeoutPanel = lazy(() => import('../components/takeout/SmartTakeoutPanel'));
-const InlineTakeoutResults = lazy(() => import('../components/takeout/InlineTakeoutResults'));
-const MoodLogHistory = lazy(() => import('../components/analytics/MoodLogHistory'));
+import SavedRecipes from '../components/recipe/SavedRecipes';
+import PreferenceSurvey from '../components/survey/PreferenceSurvey';
+import AccountInfo from '../components/account/AccountInfo';
+import MealPlanner from '../components/mealplan/MealPlanner';
+import ShoppingList from '../components/mealplan/ShoppingList';
+import Paywall from '../components/paywall/Paywall';
+import CombinationCookingDialog from '../components/recipe/CombinationCookingDialog';
+import InventoryManagement from '../components/inventory/InventoryManagement';
+import AnalyticsDashboard from '../components/analytics/AnalyticsDashboard';
+import AICoach from '../components/recipe/AICoach';
+import TutorialOverlay from '../components/onboarding/TutorialOverlay';
+import SmartTakeoutPanel from '../components/takeout/SmartTakeoutPanel';
+import InlineTakeoutResults from '../components/takeout/InlineTakeoutResults';
+import MoodLogHistory from '../components/analytics/MoodLogHistory';
 
 const ENABLE_PANTRY_FEATURE = false;
 
