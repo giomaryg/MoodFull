@@ -4,7 +4,7 @@ import LocationAutocomplete from '@/components/ui/LocationAutocomplete';
 import { Loader2, Sparkles, Utensils, ShieldAlert, ArrowRight, ExternalLink, Clock, ShieldCheck, MapPin, Share2, ChevronRight, Heart, Brain, RefreshCw } from 'lucide-react';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import { toast } from 'sonner';
-import { useMap } from 'react-leaflet';
+import { useMap, useMapEvents } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 
@@ -30,11 +30,25 @@ const RestaurantLogo = ({ name }) => {
   );
 };
 
-function MapUpdater({ center }) {
+function MapUpdater({ center, onMoveEnd }) {
   const map = useMap();
+  
+  useMapEvents({
+    moveend: () => {
+      if (onMoveEnd) {
+        const newCenter = map.getCenter();
+        onMoveEnd([newCenter.lat, newCenter.lng]);
+      }
+    }
+  });
+
   useEffect(() => {
     if (center) {
-      map.flyTo(center, map.getZoom(), { duration: 1.5 });
+      const currentCenter = map.getCenter();
+      const distance = currentCenter.distanceTo(L.latLng(center[0], center[1]));
+      if (distance > 50) {
+        map.flyTo(center, map.getZoom(), { duration: 1.5 });
+      }
     }
   }, [center, map]);
 
@@ -371,8 +385,8 @@ export default function InlineTakeoutResults({ suggestions, isGenerating, userLo
 
           {/* Map View */}
           <div className="h-[400px] w-full rounded-2xl overflow-hidden border border-[#c5d9c9] shadow-sm relative z-0">
-            <MapContainer center={userLoc} zoom={13} style={{ height: '400px', width: '100%' }} zoomControl={false} dragging={false} scrollWheelZoom={false} doubleClickZoom={false} touchZoom={false} keyboard={false}>
-              <MapUpdater center={userLoc} />
+            <MapContainer center={userLoc} zoom={13} style={{ height: '400px', width: '100%' }} scrollWheelZoom={false}>
+              <MapUpdater center={userLoc} onMoveEnd={(newLoc) => setUserLoc(newLoc)} />
               <TileLayer
                 attribution='&copy; OpenStreetMap'
                 url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
