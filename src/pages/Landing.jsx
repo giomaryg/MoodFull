@@ -178,7 +178,7 @@ export default function Landing() {
         <section id="why-moodfull" className="py-32 relative overflow-hidden text-center">
           <motion.div 
             initial={{ opacity: 0, y: 40, filter: "blur(10px)" }}
-            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8 }}
             className="max-w-3xl mx-auto px-6 relative z-10"
@@ -209,7 +209,7 @@ export default function Landing() {
           <div className="max-w-6xl mx-auto px-6">
             <motion.div 
               initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              animate={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
               className="text-center mb-16"
@@ -227,7 +227,7 @@ export default function Landing() {
           <div className="max-w-6xl mx-auto px-6 text-center relative z-10">
             <motion.div
               initial={{ opacity: 0, y: 40, filter: "blur(10px)" }}
-              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
             >
@@ -239,7 +239,7 @@ export default function Landing() {
 
             <motion.div 
               initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              animate={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.2 }}
               className="mb-12"
@@ -249,7 +249,7 @@ export default function Landing() {
             
             <motion.p 
               initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
+              animate={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 1, delay: 0.4 }}
               className="text-2xl font-light text-gray-900"
@@ -264,7 +264,7 @@ export default function Landing() {
           <div className="max-w-5xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
             <motion.div
               initial={{ opacity: 0, x: -40 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              animate={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, ease: "easeOut" }}
             >
@@ -274,7 +274,7 @@ export default function Landing() {
               </p>
               <motion.ul 
                 initial="hidden"
-                whileInView="visible"
+                animate="visible"
                 viewport={{ once: true }}
                 variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.15 } } }}
                 className="space-y-6 text-gray-700 text-lg font-medium mb-8"
@@ -299,7 +299,7 @@ export default function Landing() {
               </motion.ul>
               <motion.p 
                 initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
+                animate={{ opacity: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.8, duration: 1 }}
                 className="text-2xl font-light text-gray-900"
@@ -310,7 +310,7 @@ export default function Landing() {
 
             <motion.div 
               initial={{ opacity: 0, scale: 0.9, rotateY: 15 }}
-              whileInView={{ opacity: 1, scale: 1, rotateY: 0 }}
+              animate={{ opacity: 1, scale: 1, rotateY: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 1, type: "spring" }}
               style={{ perspective: 1000 }}
@@ -350,7 +350,7 @@ export default function Landing() {
           <div className="max-w-6xl mx-auto px-6 text-center">
             <motion.h2 
               initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              animate={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="text-3xl md:text-5xl font-bold text-gray-900 mb-16 tracking-tight"
             >
@@ -358,7 +358,7 @@ export default function Landing() {
             </motion.h2>
             <motion.div 
               initial="hidden"
-              whileInView="visible"
+              animate="visible"
               viewport={{ once: true }}
               variants={{
                 hidden: {},
@@ -398,7 +398,7 @@ export default function Landing() {
           <div className="max-w-6xl mx-auto px-6">
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              animate={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="text-center mb-16"
             >
@@ -418,7 +418,7 @@ export default function Landing() {
           
           <motion.div 
             initial={{ opacity: 0, scale: 0.9, y: 40 }}
-            whileInView={{ opacity: 1, scale: 1, y: 0 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 1, type: "spring" }}
             className="max-w-3xl mx-auto px-6 relative z-10"

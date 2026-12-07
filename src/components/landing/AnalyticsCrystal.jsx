@@ -26,7 +26,7 @@ export default function AnalyticsCrystal() {
               <span>85%</span>
             </div>
             <div className="h-2 w-full bg-white/50 rounded-full overflow-hidden">
-              <motion.div initial={{ width: 0 }} whileInView={{ width: '85%' }} transition={{ duration: 1 }} className="h-full bg-[#6b9b76] rounded-full" />
+              <motion.div initial={{ width: 0 }} animate={{ width: '85%' }} transition={{ duration: 1 }} className="h-full bg-[#6b9b76] rounded-full" />
             </div>
           </div>
           <div>
@@ -35,7 +35,7 @@ export default function AnalyticsCrystal() {
               <span>92%</span>
             </div>
             <div className="h-2 w-full bg-white/50 rounded-full overflow-hidden">
-              <motion.div initial={{ width: 0 }} whileInView={{ width: '92%' }} transition={{ duration: 1, delay: 0.2 }} className="h-full bg-blue-400 rounded-full" />
+              <motion.div initial={{ width: 0 }} animate={{ width: '92%' }} transition={{ duration: 1, delay: 0.2 }} className="h-full bg-blue-400 rounded-full" />
             </div>
           </div>
         </div>

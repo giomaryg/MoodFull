@@ -23,7 +23,7 @@ function TransformationCard({ item, delay }) {
   return (
     <motion.div 
       initial={{ opacity: 0, y: 30, rotateX: 10 }}
-      whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+      animate={{ opacity: 1, y: 0, rotateX: 0 }}
       viewport={{ once: true }}
       transition={{ delay, duration: 0.6 }}
       onMouseEnter={() => setHovered(true)}
