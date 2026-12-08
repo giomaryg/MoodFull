@@ -388,8 +388,8 @@ export default function InlineTakeoutResults({ suggestions, isGenerating, userLo
             <MapContainer center={userLoc} zoom={13} style={{ height: '400px', width: '100%' }} scrollWheelZoom={false}>
               <MapUpdater center={userLoc} onMoveEnd={(newLoc) => setUserLoc(newLoc)} />
               <TileLayer
-                attribution='&copy; OpenStreetMap'
-                url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
+                attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
               />
               {mapMarkers.map((m, idx) => (
                 <Marker 
