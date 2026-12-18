@@ -206,7 +206,7 @@ ${randomness}
 
 Based on this, suggest 1 dominant best order, and 5 diverse alternatives.
 For each, provide:
-1. The restaurant type or specific restaurant name (Prioritize local, independent restaurants over generic chains)
+1. The restaurant type or specific restaurant name (Include ALL kinds of restaurants: chains, local, fast food, casual, etc.)
 2. The specific item name to order
 3. "replaces": EXACTLY what the user originally wanted to cook or eat. If they were looking at a specific recipe (e.g., "${contextRecipe?.name || 'A recipe'}"), you MUST state that EXACT recipe name here. If they entered a craving, state that exact craving.
 4. Regret Reduction (e.g. "Exactly what you're craving", "Comfort food hit", "Perfect for your mood")

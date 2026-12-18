@@ -694,8 +694,8 @@ export default function RecipeGenerator() {
     '';
 
     const locContext = userLocation ?
-    `\nUSER LOCATION: ${userLocation}. CRITICAL: You MUST include REAL RESTAURANT NAMES (prioritize independent local restaurants, not just chains) and ACTUAL MENU ITEMS from them.` :
-    `\nCRITICAL: INCLUDE REAL RESTAURANT NAMES (prioritize independent local restaurants or known local types if exact location isn't provided) and ACTUAL MENU ITEMS.`;
+    `\nUSER LOCATION: ${userLocation}. CRITICAL: You MUST include REAL RESTAURANT NAMES (include ALL kinds: national chains, fast food, local favorites, etc.) and ACTUAL MENU ITEMS from them.` :
+    `\nCRITICAL: INCLUDE REAL RESTAURANT NAMES (include ALL kinds: national chains, fast food, local favorites, etc. if exact location isn't provided) and ACTUAL MENU ITEMS.`;
 
     const effortTakeoutContext = effortLevel === 'Fast Takeout' ?
     'User is explicitly looking for the fastest and easiest takeout option right now.' :
@@ -718,7 +718,7 @@ Random seed: ${Math.floor(Math.random() * 10000)}. Do not repeat the same generi
 
 Based on this, suggest 1 dominant best order, and 5 alternatives.
 For each, provide:
-1. The restaurant type or specific restaurant name (Prioritize local, non-chain restaurants if possible)
+1. The restaurant type or specific restaurant name (Include ALL kinds of restaurants: chains, local, fast food, casual, etc.)
 2. The specific item name to order
 3. "replaces": EXACTLY what the user originally wanted to cook or eat.
 4. Regret Reduction (e.g. "Exactly what you're craving", "Comfort food hit", "Perfect for your mood")
