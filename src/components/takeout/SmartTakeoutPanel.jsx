@@ -199,22 +199,22 @@ export default function SmartTakeoutPanel({ isOpen, onClose, contextMoods = [], 
       const prompt = `You are MoodFull's Smart Takeout AI. The user wants to order takeout instead of cooking.
 ${moodContext}
 ${recipeContext}
-${isLazyMode ? 'User clicked "I dont want to cook" - pick the best option. If there is a recipe they were looking at, the option MUST heavily match that recipe.' : cravingContext}
+${isLazyMode ? 'User clicked "I dont want to cook" - pick the best option. Suggest ANY food that fits their craving or mood, even if it is not "healthy".' : cravingContext}
 ${dietaryContext}
 ${pregnancyContext}
 ${randomness}
 
 Based on this, suggest 1 dominant best order, and 5 diverse alternatives.
 For each, provide:
-1. The restaurant type or generic name (e.g. "Fresh Bowl Co." or "Local Mediterranean")
+1. The restaurant type or specific restaurant name (Prioritize local, independent restaurants over generic chains)
 2. The specific item name to order
-3. "replaces": EXACTLY what the user originally wanted to cook or eat. If they were looking at a specific recipe (e.g., "${contextRecipe?.name || 'A recipe'}"), you MUST state that EXACT recipe name here. If they entered a craving, state that exact craving. DO NOT invent a random unhealthy meal if they already provided a specific healthy recipe or craving.
-4. Regret Reduction (e.g. "Saves ~400 calories vs typical order", "High protein keeps you full", or "Just as healthy as cooking it yourself")
+3. "replaces": EXACTLY what the user originally wanted to cook or eat. If they were looking at a specific recipe (e.g., "${contextRecipe?.name || 'A recipe'}"), you MUST state that EXACT recipe name here. If they entered a craving, state that exact craving.
+4. Regret Reduction (e.g. "Exactly what you're craving", "Comfort food hit", "Perfect for your mood")
 5. Speed/Urgency (e.g. "Fastest option: ~18 min" or "Ready in ~25 min")
-6. Smart Defaults (2 sides/drinks to complete the meal, e.g. "side of guac", "sparkling water")
-7. Ordering modifications (e.g. "no mayo", "sauce on side")
+6. Smart Defaults (2 sides/drinks to complete the meal, e.g. "side of fries", "sparkling water")
+7. Ordering modifications (e.g. "extra cheese", "sauce on side")
 
-Also provide a 'personalization_hook' that sounds like a friend talking (e.g. "You've been eating heavy this week—try this lighter option tonight" or "It's late—here's the fastest healthy choice").
+Also provide a 'personalization_hook' that sounds like a friend talking (e.g. "Treat yourself tonight" or "It's late—here's the perfect comfort food").
 Make it actionable, real, and immediate. Return a structured JSON.`;
 
       const response = await base44.integrations.Core.InvokeLLM({
@@ -267,7 +267,7 @@ Make it actionable, real, and immediate. Return a structured JSON.`;
 
   const openDeliveryPlatform = (platform, specificItem = '') => {
     let url = '';
-    const query = encodeURIComponent(specificItem || craving || contextRecipe?.name || 'healthy food');
+    const query = encodeURIComponent(specificItem || craving || contextRecipe?.name || 'food near me');
     if (platform === 'ubereats') url = `https://www.ubereats.com/search?q=${query}`;
     if (platform === 'doordash') url = `https://www.doordash.com/search/${query}`;
     
@@ -287,7 +287,7 @@ Make it actionable, real, and immediate. Return a structured JSON.`;
               <DialogDescription className="text-[#5a8a65] font-medium">Smart Takeout Alternatives</DialogDescription>
             </div>
           </div>
-          <p className="text-gray-600 text-sm mt-4">Not in the mood to cook? We get it. Let AI find healthier versions of your cravings from nearby restaurants.</p>
+          <p className="text-gray-600 text-sm mt-4">Not in the mood to cook? We get it. Let AI find the perfect local takeout to satisfy your cravings.</p>
         </div>
 
         <div className="p-6 sm:p-8 max-h-[70vh] overflow-y-auto bg-gray-50/50">
