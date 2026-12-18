@@ -178,9 +178,7 @@ export default function Landing() {
         {/* CORE HOOK SECTION */}
         <section id="why-moodfull" className="py-32 relative overflow-hidden text-center">
           <motion.div 
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-20px" }}
+            initial={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             className="max-w-3xl mx-auto px-6 relative z-10"
           >
@@ -209,9 +207,7 @@ export default function Landing() {
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[1px] bg-gradient-to-r from-transparent via-[#7A9F87] to-transparent opacity-30"></div>
           <div className="max-w-6xl mx-auto px-6">
             <motion.div 
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
+              initial={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8 }}
               className="text-center mb-16"
             >
@@ -227,9 +223,7 @@ export default function Landing() {
         <section id="takeout" className="py-32 relative overflow-hidden">
           <div className="max-w-6xl mx-auto px-6 text-center relative z-10">
             <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              initial={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
             >
               <h2 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6 tracking-tight">Smart Takeout Finder</h2>
@@ -239,9 +233,7 @@ export default function Landing() {
             </motion.div>
 
             <motion.div 
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
+              initial={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, delay: 0.2 }}
               className="mb-12"
             >
@@ -249,9 +241,7 @@ export default function Landing() {
             </motion.div>
             
             <motion.p 
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
+              initial={{ opacity: 1 }}
               transition={{ duration: 1, delay: 0.4 }}
               className="text-2xl font-light text-gray-900"
             >
@@ -264,9 +254,7 @@ export default function Landing() {
         <section className="py-32 bg-white/30 backdrop-blur-md border-y border-black/5">
           <div className="max-w-5xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
             <motion.div
-              initial={{ opacity: 0, x: -40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
+              initial={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, ease: "easeOut" }}
             >
               <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-6 tracking-tight">Complete Meals, Not Just Recipes</h2>
@@ -310,9 +298,7 @@ export default function Landing() {
             </motion.div>
 
             <motion.div 
-              initial={{ opacity: 0, scale: 0.9, rotateY: 15 }}
-              whileInView={{ opacity: 1, scale: 1, rotateY: 0 }}
-              viewport={{ once: true }}
+              initial={{ opacity: 1, scale: 1, rotateY: 0 }}
               transition={{ duration: 1, type: "spring" }}
               style={{ perspective: 1000 }}
               className="bg-white/40 backdrop-blur-xl p-8 rounded-3xl border border-white/60 shadow-xl h-full min-h-[400px] flex items-center justify-center relative overflow-hidden group"
@@ -350,9 +336,7 @@ export default function Landing() {
         <section id="features" className="py-32 relative">
           <div className="max-w-6xl mx-auto px-6 text-center">
             <motion.h2 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              initial={{ opacity: 1, y: 0 }}
               className="text-3xl md:text-5xl font-bold text-gray-900 mb-16 tracking-tight"
             >
               Everything Works Together
@@ -398,9 +382,7 @@ export default function Landing() {
         <section className="py-32 bg-white/30 backdrop-blur-md border-y border-black/5">
           <div className="max-w-6xl mx-auto px-6">
             <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              initial={{ opacity: 1, y: 0 }}
               className="text-center mb-16"
             >
               <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-6 tracking-tight">Your Health Dashboard</h2>
@@ -418,9 +400,7 @@ export default function Landing() {
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-br from-[#D4E4E6] to-transparent rounded-full mix-blend-multiply filter blur-[150px] opacity-60 pointer-events-none"></div>
           
           <motion.div 
-            initial={{ opacity: 0, scale: 0.9, y: 40 }}
-            whileInView={{ opacity: 1, scale: 1, y: 0 }}
-            viewport={{ once: true }}
+            initial={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 1, type: "spring" }}
             className="max-w-3xl mx-auto px-6 relative z-10"
           >
