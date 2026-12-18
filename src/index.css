@@ -181,3 +181,14 @@ button:focus-visible {
   margin-bottom: calc(6rem + env(safe-area-inset-bottom)) !important;
   z-index: 90 !important;
 }
+
+/* Custom Leaflet Tooltip */
+.leaflet-tooltip {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+.leaflet-tooltip::before {
+  display: none !important;
+}

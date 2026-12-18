@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Loader2, Sparkles, Utensils, Search, Leaf, ShieldAlert, ArrowRight, ExternalLink, X, Clock, ShieldCheck, Zap, MapPin, RefreshCw } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { toast } from 'sonner';
-import { MapContainer, TileLayer, Marker, Popup, useMap, useMapEvents } from 'react-leaflet';
+import { MapContainer, TileLayer, Marker, Popup, Tooltip, useMap, useMapEvents } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 
@@ -420,6 +420,14 @@ Make it actionable, real, and immediate. Return a structured JSON.`;
                         shadowSize: m.isBackground ? [30, 30] : [41, 41]
                       })}
                     >
+                      {!m.isBackground && (
+                        <Tooltip permanent direction="top" offset={[0, -40]} className="bg-white/95 backdrop-blur-sm border-0 shadow-lg rounded-xl font-sans p-2 min-w-[120px]">
+                          <div className="text-center">
+                            <p className="font-bold text-[#3d5244] text-[12px] leading-tight mb-0.5">{m.restaurant_type}</p>
+                            <p className="text-[10px] text-gray-600 leading-tight truncate max-w-[120px]">{m.item_name}</p>
+                          </div>
+                        </Tooltip>
+                      )}
                       <Popup className="rounded-xl">
                         <div className="text-center p-1 min-w-[120px]">
                           <p className="font-bold text-[#3d5244] text-[13px] leading-tight mb-1">{m.restaurant_type}</p>

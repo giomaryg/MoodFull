@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { Button } from '@/components/ui/button';
 import LocationAutocomplete from '@/components/ui/LocationAutocomplete';
 import { Loader2, Sparkles, Utensils, ShieldAlert, ArrowRight, ExternalLink, Clock, ShieldCheck, MapPin, Share2, ChevronRight, Heart, Brain, RefreshCw } from 'lucide-react';
-import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
+import { MapContainer, TileLayer, Marker, Popup, Tooltip } from 'react-leaflet';
 import { toast } from 'sonner';
 import { useMap, useMapEvents } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -408,6 +408,14 @@ export default function InlineTakeoutResults({ suggestions, isGenerating, userLo
                     shadowSize: m.isBackground ? [30, 30] : [41, 41]
                   })}
                 >
+                  {!m.isBackground && (
+                    <Tooltip permanent direction="top" offset={[0, -40]} className="bg-white/95 backdrop-blur-sm border-0 shadow-lg rounded-xl font-sans p-2 min-w-[120px]">
+                      <div className="text-center">
+                        <p className="font-bold text-[#3d5244] text-[12px] leading-tight mb-0.5">{m.restaurant_type}</p>
+                        <p className="text-[10px] text-gray-600 leading-tight truncate max-w-[120px]">{m.item_name}</p>
+                      </div>
+                    </Tooltip>
+                  )}
                   <Popup className="rounded-xl">
                     <div className="text-center p-1 min-w-[120px]">
                       <p className="font-bold text-[#3d5244] text-[13px] leading-tight mb-1">{m.restaurant_type}</p>
