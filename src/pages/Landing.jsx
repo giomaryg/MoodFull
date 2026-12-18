@@ -21,7 +21,7 @@ export default function Landing() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAFCFB] text-gray-800 flex flex-col font-sans overflow-x-hidden selection:bg-[#A29BE3] selection:text-white">
+    <div className="min-h-screen bg-[#FAFCFB] text-gray-800 flex flex-col font-sans overflow-clip selection:bg-[#A29BE3] selection:text-white">
       {/* Dynamic Background */}
       <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
         {/* Animated Aurora Orbs */}
@@ -180,7 +180,7 @@ export default function Landing() {
           <motion.div 
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
+            viewport={{ once: true, margin: "-20px" }}
             transition={{ duration: 0.8 }}
             className="max-w-3xl mx-auto px-6 relative z-10"
           >
